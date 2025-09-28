@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Ordering Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🍴 TasteRoute</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#cart">Cart</a>
+    </nav>
+  </header>
+
+  <!-- MENU SECTION -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu-container" id="menu-container">
+      <!-- Items will be loaded dynamically -->
+    </div>
+  </section>
+
+  <!-- CART SECTION -->
+  <section id="cart">
+    <h2>Your Cart</h2>
+    <ul id="cart-list"></ul>
+    <p id="total">Total: ₹0</p>
+    <button onclick="checkout()">Checkout</button>
+  </section>
+
+  <!-- LOGIN PAGE -->
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LOGIN PAGE</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background: #ff6347; padding: 15px; color: white; text-align: center; }
+    .container { width: 90%; margin: auto; padding: 20px; }
+    .hidden { display: none; }
+    .form-box { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+    input, button, textarea {
+      width: 100%; padding: 10px; margin: 10px 0;
+      border: 1px solid #ccc; border-radius: 5px;
+    }
+    button { background: #ff6347; color: white; font-weight: bold; cursor: pointer; }
+    button:hover { background: #e5533d; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>login page</h1>
+</header>
+
+<div class="container">
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="form-box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- MENU PAGE -->
+  <div id="menuPage" class="hidden">
+    <h2>Welcome, <span id="userDisplay"></span> 👋</h2>
+    <p>Browse our delicious menu and add items to your cart!</p>
+    <button onclick="goToCheckout()">Go to Checkout</button>
+  </div>
+
+  <!-- ADDRESS PAGE -->
+  <div id="addressPage" class="form-box hidden">
+    <h2>Enter Delivery Address</h2>
+    <textarea id="address" rows="4" placeholder="Enter your full address..."></textarea>
+    <button onclick="placeOrder()">Place Order</button>
+  </div>
+
+  <!-- ORDER CONFIRMATION -->
+  <div id="orderPage" class="hidden">
+    <h2>✅ Order Placed Successfully!</h2>
+    <p>Thank you for ordering. Your food will be delivered soon 🚀</p>
+  </div>
+
+</div>
+
+<script>
+  function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if(username && password) {
+      document.getElementById("loginPage").classList.add("hidden");
+      document.getElementById("menuPage").classList.remove("hidden");
+      document.getElementById("userDisplay").innerText = username;
+    } else {
+      alert("Please enter both username and password!");
+    }
+  }
+
+  function goToCheckout() {
+    document.getElementById("menuPage").classList.add("hidden");
+    document.getElementById("addressPage").classList.remove("hidden");
+  }
+
+  function placeOrder() {
+    const address = document.getElementById("address").value;
+    if(address.trim() === "") {
+      alert("Please enter your delivery address!");
+      return;
+    }
+    document.getElementById("addressPage").classList.add("hidden");
+    document.getElementById("orderPage").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
